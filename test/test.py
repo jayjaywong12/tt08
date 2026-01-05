@@ -77,6 +77,9 @@ def get_value(dut):
 
 async def run(dut):
     dut.ui_in.value = OP_RUN << OP_SHIFT
+    # NOTE: We wait 2 cycles here in simulation, but only 1 cycle in the hardware
+    # test (tt_um_jayjaywong12/). This is due to cocotb vs microcotb timing differences -
+    # see comment in that file for details.
     await ClockCycles(dut.clk, 2)
 
     assert get_state(dut) == STATE_RUNNING
@@ -138,6 +141,9 @@ async def test_sm(dut):
 
     # Set op running
     dut.ui_in.value = OP_RUN << OP_SHIFT
+    # NOTE: We wait 2 cycles here in simulation, but only 1 cycle in the hardware
+    # test (tt_um_jayjaywong12/). This is due to cocotb vs microcotb timing differences -
+    # see comment in that file for details.
     await ClockCycles(dut.clk, 2)
 
     assert get_state(dut) == STATE_RUNNING

@@ -1,5 +1,19 @@
 # SPDX-FileCopyrightText: © 2024 Tiny Tapeout
 # SPDX-License-Identifier: Apache-2.0
+#
+# Hardware test for TinyTapeout demo board using microcotb.
+#
+# NOTE: Clock cycle timing differs from simulation (test/test.py).
+# The simulation test waits 2 cycles after setting OP_RUN before checking
+# for STATE_RUNNING, while this hardware test waits only 1 cycle.
+#
+# This is due to differences in how cocotb (simulation) vs microcotb (hardware)
+# handle signal timing relative to clock edges. In simulation, signal assignments
+# may be scheduled after the current clock edge, effectively adding a cycle delay.
+# On real hardware with microcotb, the RP2040 sets signals before toggling the
+# clock, so state transitions are observed one cycle earlier.
+#
+# Both tests are correct for their respective environments.
 
 import gc
 from ttboard.demoboard import DemoBoard
